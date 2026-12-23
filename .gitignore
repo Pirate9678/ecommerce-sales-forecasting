@@ -12,3 +12,9 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Environment / notebooks
+.env
+.ipynb_checkpoints/
+*.db
+*.sqlite3
