@@ -14,6 +14,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+# Resolve paths relative to this file so the dashboard works from any
+# working directory; both folders hold pre-computed pipeline outputs.
 ROOT = Path(__file__).resolve().parent
 DATA, RESULTS = ROOT / "data", ROOT / "results"
 
