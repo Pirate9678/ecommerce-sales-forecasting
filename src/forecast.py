@@ -53,6 +53,7 @@ FORECAST_MONTHS = pd.period_range("2025-10", "2025-12", freq="M")
 
 
 def pick_best_model():
+    """Return (model_name, mean MAPE) of the lowest-MAPE monthly model."""
     metrics = json.loads((RESULTS / "metrics_monthly.json").read_text())
     overall = metrics["summary"]["overall"]
     best = min(overall, key=lambda m: overall[m]["mape_mean"])
