@@ -48,6 +48,7 @@ CHARTS.mkdir(exist_ok=True)
 
 # ---------------------------------------------------------------- models
 def f_naive(train, horizon):
+    """Naive baseline: repeat the last observed value for every step."""
     return np.full(horizon, train.iloc[-1])
 
 
