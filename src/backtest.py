@@ -53,6 +53,12 @@ def f_naive(train, horizon):
 
 
 def f_seasonal_naive(train, horizon, period=7):
+    """Seasonal-naive baseline: repeat the last ``period`` days.
+
+    With the default period of 7, each forecast day copies the same
+    weekday from the final week of training data, tiling as needed
+    to cover the horizon.
+    """
     last_week = train.iloc[-period:].to_numpy()
     return np.tile(last_week, int(np.ceil(horizon / period)))[:horizon]
 
