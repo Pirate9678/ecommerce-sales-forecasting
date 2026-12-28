@@ -64,6 +64,7 @@ def f_seasonal_naive(train, horizon, period=7):
 
 
 def f_holt_winters(train, horizon):
+    """Holt-Winters forecast: damped additive trend, weekly seasonality."""
     from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
     fit = ExponentialSmoothing(
