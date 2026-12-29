@@ -85,6 +85,11 @@ SARIMA_GRID = list(itertools.product(
 
 
 def f_sarima(train, horizon):
+    """SARIMA forecast: grid-search SARIMA_GRID and keep the lowest AIC.
+
+    Orders that fail to fit are skipped; if none fit, fall back to
+    the seasonal-naive baseline rather than failing the backtest.
+    """
     from statsmodels.tsa.statespace.sarimax import SARIMAX
 
     best, best_aic = None, np.inf
