@@ -130,6 +130,12 @@ def _design(idx, n_before=0):
 
 
 def f_cal_regression(train, horizon, train_idx, future_idx):
+    """Calendar regression: least-squares trend + weekday/month effects.
+
+    Fits the _design matrix on the training dates and applies the
+    same coefficients to the future dates, so seasonality is held
+    fixed rather than extrapolated from recent values.
+    """
     Xtr = _design(train_idx)
     beta, *_ = np.linalg.lstsq(Xtr, train.to_numpy(), rcond=None)
     Xf = _design(future_idx, n_before=len(train_idx))
