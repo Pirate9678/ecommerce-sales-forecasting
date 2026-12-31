@@ -161,6 +161,11 @@ def forecast(model, train, horizon, train_idx, future_idx):
 
 
 def metrics(actual, pred):
+    """Forecast accuracy: MAPE (%), RMSE, MAE and bias.
+
+    Bias is the mean signed error (actual - predicted), so a
+    positive bias means the model under-forecasts on average.
+    """
     actual = np.asarray(actual, dtype=float)
     pred = np.asarray(pred, dtype=float)
     err = actual - pred
