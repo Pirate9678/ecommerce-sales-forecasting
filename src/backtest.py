@@ -147,6 +147,12 @@ MODELS = ["naive", "seasonal_naive", "holt_winters", "sarima",
 
 
 def forecast(model, train, horizon, train_idx, future_idx):
+    """Dispatch to a model by name and return its horizon forecast.
+
+    `train_idx`/`future_idx` are only used by cal_regression, which
+    needs calendar features; the other models ignore them. Unknown
+    model names raise ValueError.
+    """
     if model == "naive":
         return f_naive(train, horizon)
     if model == "seasonal_naive":
